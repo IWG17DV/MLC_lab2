@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor User as Користувач
+    participant UI as Home
+    participant Solver as Чисельні методи
+    participant Check as Перевірка даних
+    participant Chart as Графіки
+    User->>UI: Обирає n, d, метод, ε
+    UI->>Solver: generateSystem(n, d)
+    Solver-->>UI: A, b, x*
+    User->>UI: Запускає обчислення
+    UI->>Check: validateSystem(A, b)
+    Check-->>UI: Дані коректні
+    UI->>Solver: solve(system, method, ε, limit)
+    Solver-->>UI: x, нев’язка, історія, trace
+    UI-->>User: Результат і покрокова анімація
+    UI->>Chart: Передає серії даних
+    Chart-->>User: Шість графіків зі спільним масштабуванням

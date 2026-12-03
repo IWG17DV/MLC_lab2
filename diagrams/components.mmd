@@ -1,0 +1,36 @@
+classDiagram
+    class MatrixSystem {
+      +number[][] A
+      +number[] b
+      +number[] exact
+    }
+    class SolveResult {
+      +number[] x
+      +number iterations
+      +number residual
+      +number error
+      +boolean converged
+      +number[] history
+      +TraceFrame[] trace
+    }
+    class Solver {
+      +generateSystem(n, d) MatrixSystem
+      +solveGauss(system) SolveResult
+      +solveIterative(system, method, epsilon, limit) SolveResult
+      +residualNorm(A, x, b) number
+      +hasStrictDiagonalDominance(A) boolean
+    }
+    class Home {
+      +selectSystem()
+      +runSolver()
+      +importSystem()
+      +controlAnimation()
+    }
+    class Chart {
+      +renderSeries()
+      +scaleAxes()
+    }
+    Home --> Solver : запускає
+    Home --> Chart : передає дані
+    Solver --> MatrixSystem : приймає
+    Solver --> SolveResult : повертає
